@@ -1,0 +1,989 @@
+# TI4 COMPONENT DATABASE (AI-COMPACT): base + Prophecy of Kings + Codex 1-4 + Thunder's Edge
+Source: Twilight Imperium wiki (https://twilight-imperium.fandom.com, CC BY-SA), condensed and reworded. Newest version (Ω) of each card. Twilight's Fall mode and agendas removed by PoK are left out. Card effects only: for general rules see ti4_rules_compact.md.
+Card names are exact lookup keys. (?) = the wiki contradicts itself or looks wrong here: check the real card before relying on it. If a card isn't here, say so, never invent its text.
+ABBREV: P=player; you=card's owner/user; opp=opponent; AP=active player; CT=command token; TG=trade good; comm=commodity; VP=victory point; SC=strategy card; AC=action card; PN=promissory note; GF=ground force; inf=infantry (but "influence" is always written out or as I); ftr=fighter; DD=destroyer; CR=cruiser; CV=carrier; DN=dreadnought; WS=war sun; FS=flagship; SD=space dock; sys=system; adj=adjacent; reinf=reinforcements; MR=Mecatol Rex; AFB=anti-fighter barrage; 3R=3 resources; 3I=3 influence; exh=exhaust this card; purge=remove from game; "place"=from reinf, free. Tech colors/prerequisites: G green, B blue, Y yellow, R red. N(xK)=K dice, each hits on N+.
+
+## action_cards: name|copies|window|when exactly|effect
+# window = machine-readable moment. ACTION = your turn, uses your component action. RIDER = after agenda revealed: you can't vote on it; predict an outcome aloud; reward only if right.
+Ancient Burial Sites|1|AGENDA_PHASE_START|start of agenda phase|Choose a P: exhaust all their cultural planets.
+Assassinate Representative|1|AGENDA_AFTER_REVEAL|after agenda revealed|Choose a P: they can't vote on this agenda.
+Bribery|1|VOTES_AFTER_SPEAKER|after speaker votes|Spend any TG: +1 vote each for the outcome you voted for.
+Bunker|1|INVASION_START|start of an invasion|-4 to each bombardment die against your planets this invasion.
+Confusing Legal Text|1|ELECTED_SELF|when you are elected|Choose another P to be elected instead.
+Construction Rider|1|RIDER|after agenda revealed|Reward: place 1 SD on a planet you control.
+Courageous to the End|1|SHIP_LOST_SELF|after your ship is destroyed in space combat|Roll 2 dice; for each ≥ that ship's combat value, opp picks and destroys 1 of their ships.
+Cripple Defenses|1|ACTION|-|Destroy all PDS on 1 planet.
+Diplomacy Rider|1|RIDER|after agenda revealed|Reward: choose a sys with a planet you control; each other P places a CT from reinf there.
+Direct Hit|4|SUSTAIN_OTHER|after another P's ship sustains against a hit from your units/abilities|Destroy that ship (Dreadnought II types are immune).
+Disable|1|INVASION_START|start of invasion in a sys with opp's PDS|Opps' PDS lose Planetary Shield and Space Cannon this invasion.
+Distinguished Councilor|1|VOTED_SELF|after you cast votes|+5 votes for that outcome.
+Economic Initiative|1|ACTION|-|Ready all your cultural planets.
+Emergency Repairs|1|COMBAT_ROUND_START_OR_END|start or end of a combat round|Repair all your damaged units in the active sys.
+Experimental Battlestation|1|MOVED_OTHER|after another P moves ships into a sys in a tactical action|One of your SDs in or adj to it uses Space Cannon 5(x3) on ships in the active sys.
+Fighter Prototype|1|SPACE_COMBAT_START|start of round 1 of space combat|+2 to your ftrs' combat rolls this round.
+Fire Team|1|GROUND_ROLLED_SELF|after your GF roll in ground combat|Reroll any of your dice.
+Flank Speed|4|ACTIVATED_SELF|after you activate a sys|+1 move to all your ships this tactical action.
+Focused Research|1|ACTION|-|Spend 4 TG: research 1 tech.
+Frontline Deployment|1|ACTION|-|Place 3 inf on 1 planet you control.
+Ghost Ship|1|ACTION|-|Place 1 DD in a non-home wormhole sys without other Ps' ships.
+Imperial Rider|1|RIDER|after agenda revealed|Reward: +1 VP.
+In The Silence Of Space|1|ACTIVATED_SELF|after you activate a sys|Choose a sys: your ships there can move through other Ps' ships this tactical action.
+Industrial Initiative|1|ACTION|-|+1 TG per industrial planet you control.
+Infiltrate|1|PLANET_GAINED_SELF|when you gain control of a planet|Replace each PDS and SD there with your own from reinf.
+Insubordination|1|ACTION|-|Remove 1 CT from another P's tactic pool.
+Intercept|1|RETREAT_DECLARED_OTHER|after opp declares a retreat in space combat|They can't retreat this round.
+Leadership Rider|1|RIDER|after agenda revealed|Reward: +3 CT.
+Lost Star Chart|1|ACTIVATED_SELF|after you activate a sys|Alpha and beta wormhole systems are adj to each other this tactical action.
+Lucky Shot|1|ACTION|-|Destroy 1 DN, CR or DD in a sys containing a planet you control.
+Maneuvering Jets|4|SPACE_CANNON_HITS_SELF|before you assign Space Cannon hits from another P|Cancel 1 hit.
+Mining Initiative|1|ACTION|-|Gain TG = resource value of 1 planet you control.
+Morale Boost|4|COMBAT_ROUND_START|start of a combat round|+1 to all your units' combat rolls this round.
+Parley|1|COMMITTED_OTHER|after another P commits units to a planet you control|Those units go back to the space area.
+Plague|1|ACTION|-|Choose a planet of another P: roll 1 die per inf there, each 6+ destroys 1.
+Political Stability|1|STATUS_RETURN_SC|when you would return your SC(s) in status phase|Keep them; you don't pick SCs next strategy phase.
+Politics Rider|1|RIDER|after agenda revealed|Reward: draw 3 AC and take the speaker token.
+Public Disgrace|1|SC_CHOSEN_OTHER|when another P picks an SC in strategy phase|They must pick a different one if able.
+Reactor Meltdown|1|ACTION|-|Destroy 1 SD in a non-home sys.
+Reparations|1|PLANET_LOST_SELF|after another P gains control of your planet|Exhaust 1 of that P's planets and ready 1 of yours.
+Repeal Law|1|ACTION|-|Discard 1 law from play.
+Rise of a Messiah|1|ACTION|-|Place 1 inf on each planet you control.
+Sabotage|4|AC_PLAYED_OTHER|when another P plays an AC other than Sabotage|Cancel it.
+Salvage|1|SPACE_COMBAT_WON|after you win a space combat|Opp gives you all their comm.
+Shields Holding|4|ASSIGN_HITS_SPACE_SELF|before you assign hits to your ships in space combat|Cancel up to 2 hits.
+Signal Jamming|1|ACTION|-|Choose a non-home sys with or adj to your ship: place another P's CT from reinf there.
+Skilled Retreat|4|COMBAT_ROUND_START|start of a combat round (space)|Move all your ships from the active sys to an adj sys without other Ps' ships; combat is a draw; place your CT from reinf there.
+Spy|1|ACTION|-|Choose a P: they give you 1 random AC.
+Summit|1|STRATEGY_PHASE_START|start of strategy phase|+2 CT.
+Tactical Bombardment|1|ACTION|-|Choose a sys with your Bombardment units: exhaust all other Ps' planets there.
+Technology Rider|1|RIDER|after agenda revealed|Reward: research 1 tech.
+Trade Rider|1|RIDER|after agenda revealed|Reward: +5 TG.
+Unexpected Action|1|ACTION|-|Return 1 of your CTs from the board to reinf.
+Unstable Planet|1|ACTION|-|Exhaust 1 hazardous planet and destroy up to 3 inf on it.
+Upgrade|1|ACTIVATED_SELF|after you activate a sys with your ship(s)|Replace 1 of your CR there with a DN from reinf.
+Uprising|1|ACTION|-|Exhaust another P's non-home planet; gain TG = its resources.
+Veto|1|AGENDA_WHEN_REVEALED|when agenda revealed|Discard it; reveal and vote on the next one instead.
+War Effort|1|ACTION|-|Place 1 CR in a sys with your ship(s).
+Warfare Rider|1|RIDER|after agenda revealed|Reward: place 1 DN in a sys with your ship(s).
+Blitz|1|INVASION_START|start of an invasion|Your non-ftr ships in the active sys without Bombardment gain Bombardment 6 this invasion.
+Counterstroke|1|ACTIVATED_OTHER|after another P activates a sys with your CT|That CT returns to your tactic pool.
+Fighter Conscription|1|ACTION|-|Place 1 ftr in each sys with your SD or ship with capacity; not where other Ps have ships.
+Forward Supply Base|1|ACTIVATED_OTHER|after another P activates a sys with your units|+3 TG; choose another P: +1 TG.
+Ghost Squad|1|COMMITTED_OTHER|after another P commits units to a planet you control|Move any GF between your planets in the active sys.
+Hack Election|1|AGENDA_AFTER_REVEAL|after agenda revealed|You vote last on this agenda.
+Harness Energy|1|ACTIVATED_SELF|after you activate an anomaly|Replenish your comm.
+Impersonation|1|ACTION|-|Spend 3I: draw 1 secret objective.
+Insider Information|1|AGENDA_AFTER_REVEAL|after agenda revealed|Look at the top card of the agenda deck.
+Master Plan|1|ACTION_DONE_SELF|after you perform an action|Perform another action.
+Plagiarize|1|ACTION|-|Spend 5I: gain 1 non-faction tech owned by a neighbor.
+Rally|1|ACTIVATED_SELF|after you activate a sys with another P's ships|Place 2 CT from reinf in your fleet pool.
+Reflective Shielding|1|SUSTAIN_SELF|when your ship sustains during combat|Produce 2 hits against opp's ships in the active sys.
+Sanction|1|RIDER|after agenda revealed|Reward: each P who voted for that outcome loses 1 fleet CT.
+Scramble Frequency|1|UNIT_ABILITY_ROLLED_OTHER|after another P rolls Bombardment, Space Cannon or AFB|They reroll all those dice.
+Solar Flare|1|ACTIVATED_SELF|after you activate a sys|Others can't Space Cannon your ships in this Movement step.
+War Machine|4|PRODUCTION_SELF|when your units use Production|+4 to those units' total Production value and -1 total cost.
+Archaeological Expedition|1|ACTION|-|Reveal top 3 cards of an exploration deck matching a planet you control; keep relic fragments, discard the rest.
+Confounding Legal Text|1|ELECTED_OTHER|when another P is elected|You are elected instead.
+Coup d'Etat|1|STRATEGIC_ACTION_OTHER|when another P would do a strategic action|End their turn; the SC isn't resolved or exhausted.
+Deadly Plot|1|AGENDA_OUTCOME|when an outcome would be resolved|Only if you voted for/predicted another outcome: discard the agenda with no effect and no replacement; then exhaust all your planets.
+Decoy Operation|1|ACTIVATED_OTHER|after another P activates a sys with your structure(s)|Move up to 2 of your GF from anywhere onto a planet you control there.
+Diplomatic Pressure|4|AGENDA_WHEN_REVEALED|when agenda revealed|Choose a P: they give you 1 PN from hand (their choice).
+Divert Funding|1|ACTION|-|Return 1 of your non-upgrade, non-faction techs to your deck; research another tech.
+Exploration Probe|1|ACTION|-|Explore a frontier token in or adj to a sys with your ship(s).
+Manipulate Investments|1|STRATEGY_PHASE_START|start of strategy phase|Put 5 TG from supply on SCs, across at least 3 cards.
+Nav Suite|1|ACTIVATED_SELF|after you activate a sys|Ignore anomaly effects in this Movement step.
+Refit Troops|1|ACTION|-|Replace 1 or 2 of your inf on the board with mechs.
+Reveal Prototype|1|COMBAT_START|start of a combat|Spend 4R: research a unit upgrade for a unit type you have in this combat.
+Reverse Engineer|1|AC_DISCARDED_OTHER|when another P discards an AC with an ACTION ability|Take that card.
+Rout|1|ANNOUNCE_RETREATS_START|start of Announce Retreats step, if you are the defender|Opp must announce a retreat if able.
+Scuttle|1|ACTION|-|Return 1 or 2 of your non-ftr ships to reinf; gain TG = their combined cost.
+Seize Artifact|1|ACTION|-|A neighbor gives you 1 relic fragment of your choice.
+Waylay|1|AFB_BEFORE_ROLL_SELF|before you roll AFB|Its hits can hit all ships, not just ftrs.
+Black Market Dealings|1|TRANSACTION|while negotiating a transaction|Both sides may include relics, ACs and unscored secrets. Can't be canceled.
+Brilliance|1|ACTION|-|Ready 1 of your tech-specialty planets, or choose a P to gain their breakthrough.
+Crash Landing|1|SHIP_LOST_SELF|when your last ship in the active sys is destroyed|Put 1 of your GF from that space area on a planet there except MR; coexists if others' units are there.
+Crisis|1|TURN_END_ANY|end of any P's turn, if ≥2 Ps haven't passed|Skip the next P's turn.
+Exchange Program|1|ACTION|-|Choose a P: if both agree, each places 1 inf in coexistence on a planet of the other that has GF; no deal: both lose 1 fleet CT.
+Extreme Duress|1|TURN_START_OTHER|start of another P's turn if they have a readied SC|If their next action isn't strategic: they discard all ACs, give you all TG and show you their secrets.
+Lie in Wait|1|TRANSACTION_OTHERS|after 2 of your neighbors trade|See both AC hands; take 1 from each.
+Mercenary Contract|1|ACTION|-|Spend 2 TG: put 2 neutral inf on a non-home planet with no units; its owner loses the planet card to the deck.
+Pirate Contract|4|ACTION|-|Place 1 neutral DD in a non-home sys without non-neutral ships.
+Pirate Fleet|1|ACTION|-|Spend 3R: neutral CV, CR, DD and 2 ftrs in a non-home sys without non-neutral ships.
+Puppets on a String|1|TURN_END_ANY|end of any P's turn, if you have passed|Perform 1 action.
+Rescue|1|MOVED_OTHER|after another P moves ships into a sys with your ships|Move 1 of your ships into the active sys from a sys without your CT.
+Strategize|4|ACTION|-|Use the secondary of any readied or unchosen SC.
+Overrule|1|ACTION|-|Use the primary of any readied or unchosen SC.
+
+## technologies: name|color|prerequisites|effect
+# Unit upgrades have color "unit". Standard upgrades' full stats are also in the rules file section 8.
+Neural Motivator|G|-|Draw 2 AC instead of 1 in status phase.
+Psychoarchaeology|G|-|Use tech specialties without exhausting the planets, even exhausted ones. In action phase may exhaust specialty planets for 1 TG each.
+Dacxive Animators|G|G|After winning a ground combat may place 1 inf on that planet.
+Bio-Stims|G|G|exh at end of your turn: ready 1 of your specialty planets or 1 other tech.
+Hyper Metabolism|G|GG|Gain 3 CT instead of 2 in status phase.
+X-89 Bacterial Weapon|G|GGG|Double hits from your Bombardment and ground combat rolls. Planets you bombard are exhausted.
+Antimass Deflectors|B|-|Your ships may enter and pass asteroid fields. Others' Space Cannon rolls vs you get -1.
+Dark Energy Tap|B|-|After a tactical action in a frontier-token sys where you have ships, explore the token. Your ships may retreat to adj systems without others' units even if you have nothing there.
+Gravity Drive|B|B|After activating a sys: +1 move to 1 ship this tactical action.
+Sling Relay|B|B|ACTION exh: produce 1 ship in a sys with your SD.
+Fleet Logistics|B|BB|You may do 2 actions per turn.
+Light/Wave Deflector|B|BBB|Your ships may move through others' ships.
+Sarween Tools|Y|-|-1 total cost whenever your units use Production.
+Scanlink Drone Network|Y|-|When you activate a sys, may explore 1 planet there that has your units.
+Graviton Laser System|Y|Y|exh before your Space Cannon: hits must go to non-ftr ships if able.
+Predictive Intelligence|Y|Y|exh at end of your turn: redistribute your CTs. When voting: may add 3 votes; if that outcome loses, exh.
+Transit Diodes|Y|YY|exh at start of your turn: move up to 4 of your GF from the board to planets you control.
+Integrated Economy|Y|YYY|After gaining a planet, produce units there with total cost ≤ its resources.
+Plasma Scoring|R|-|+1 die for one unit in each of your Bombardment or Space Cannon rolls.
+AI Development Algorithm|R|-|exh when researching a unit upgrade: ignore 1 prerequisite; OR exh on Production: cost -1 per unit upgrade you own.
+Magen Defense Grid|R|R|When any P activates a sys with your structures, place 1 inf with each structure. At start of ground combat on a planet with your structure, 1 hit on opp's GF.
+Self Assembly Routines|R|R|exh after your Production: place 1 mech on your planet in that sys. +1 TG when your mech is destroyed.
+Duranium Armor|R|RR|Each combat round after assigning hits, repair 1 of your damaged units that didn't sustain this round.
+Assault Cannon|R|RRR|Start of space combat with ≥3 of your non-ftr ships: opp destroys 1 of their non-ftr ships.
+Infantry II|unit|GG|Combat 7. When destroyed roll: 6+ returns to your home at your next turn start.
+Fighter II|unit|GB|Combat 8, move 2, moves alone; excess over capacity counts against fleet pool.
+Destroyer II|unit|RR|Cost 1, combat 8, move 2, AFB 6(x3).
+Cruiser II|unit|GYR|Cost 2, combat 6, move 3, capacity 1.
+Carrier II|unit|BB|Cost 3, combat 9, move 2, capacity 6.
+Dreadnought II|unit|BBY|Cost 4, combat 5, move 2, capacity 1, Sustain, Bombardment 5, immune to Direct Hit.
+War Sun|unit|YRRR|Cost 12, combat 3(x3), move 2, capacity 6, Sustain, Bombardment 3(x3), cancels others' Planetary Shield in its sys.
+PDS II|unit|RY|Planetary Shield, Space Cannon 5, also reaches adj systems.
+Space Dock II|unit|YY|Production = planet resources + 4; 3 ftrs in sys ignore capacity.
+
+## public_objectives: name|stage|VP|requirement
+# Scored in status phase (or via Imperial). "Spend" = pay at scoring.
+Corner the Market|1|1|Control 4 planets of the same trait.
+Develop Weaponry|1|1|Own 2 unit upgrades.
+Diversify Research|1|1|Own 2 techs in each of 2 colors.
+Erect a Monument|1|1|Spend 8R.
+Expand Borders|1|1|Control 6 non-home planets.
+Found Research Outposts|1|1|Control 3 tech-specialty planets.
+Intimidate Council|1|1|Have ships in 2 systems adj to MR.
+Lead from the Front|1|1|Spend 3 CT from tactic and/or strategy pools.
+Negotiate Trade Routes|1|1|Spend 5 TG.
+Sway the Council|1|1|Spend 8I.
+Amass Wealth|1|1|Spend 3I + 3R + 3 TG.
+Build Defenses|1|1|Have 4 structures.
+Discover Lost Outposts|1|1|Control 2 planets with attachments.
+Engineer a Marvel|1|1|Have your FS or a WS on the board.
+Explore Deep Space|1|1|Have units in 3 planetless systems.
+Improve Infrastructure|1|1|Have structures on 3 planets outside home.
+Make History|1|1|Have units in 2 systems with legendary planets, MR or anomalies.
+Populate the Outer Rim|1|1|Have units in 3 board-edge systems other than home.
+Push Boundaries|1|1|Control more planets than each of 2 neighbors.
+Raise a Fleet|1|1|Have 5 non-ftr ships in 1 sys.
+Centralize Galactic Trade|2|2|Spend 10 TG.
+Conquer the Weak|2|2|Control 1 planet in another P's home sys.
+Form Galactic Brain Trust|2|2|Control 5 tech-specialty planets.
+Found a Golden Age|2|2|Spend 16R.
+Galvanize the People|2|2|Spend 6 CT from tactic and/or strategy pools.
+Manipulate Galactic Law|2|2|Spend 16I.
+Master the Sciences|2|2|Own 2 techs in each of 4 colors.
+Revolutionize Warfare|2|2|Own 3 unit upgrades.
+Subdue the Galaxy|2|2|Control 11 non-home planets.
+Unify the Colonies|2|2|Control 6 planets of the same trait.
+Achieve Supremacy|2|2|Have your FS or a WS in another P's home sys or the MR sys.
+Become a Legend|2|2|Have units in 4 systems with legendary planets, MR or anomalies.
+Command an Armada|2|2|Have 8 non-ftr ships in 1 sys.
+Construct Massive Cities|2|2|Have 7 structures.
+Control the Borderlands|2|2|Have units in 5 board-edge systems other than home.
+Hold Vast Reserves|2|2|Spend 6I + 6R + 6 TG.
+Patrol Vast Territories|2|2|Have units in 5 planetless systems.
+Protect the Border|2|2|Have structures on 5 planets outside home.
+Reclaim Ancient Monuments|2|2|Control 3 planets with attachments.
+Rule Distant Lands|2|2|Control 2 planets, each in/adj to a different other P's home sys.
+
+## secret_objectives: name|phase|requirement
+# 1 VP each.
+Destroy Their Greatest Ship|action|Destroy another P's WS or FS.
+Make an Example of Their World|action|Destroy a P's last GF on a planet during the bombardment step.
+Spark a Rebellion|action|Win a combat against a P with the most VP.
+Turn Their Fleets to Dust|action|Destroy a P's last non-ftr ship in the active sys during Space Cannon Offense.
+Unveil Flagship|action|Win a space combat in your FS's sys; the FS must survive it.
+Become a Martyr|action|Lose control of a planet in a home sys.
+Betray a Friend|action|Win a combat against a P whose PN was in your play area at the start of your tactical action.
+Brave the Void|action|Win a combat in an anomaly.
+Darken the Skies|action|Win a combat in another P's home sys.
+Demonstrate Your Power|action|Have ≥3 non-ftr ships in the active sys at the end of a space combat.
+Fight With Precision|action|Destroy a P's last ftr in the active sys during the AFB step.
+Prove Endurance|action|Be the last P to pass this round.
+Adapt New Strategies|status|Own 2 faction techs (Valefar Assimilators don't count).
+Become the Gatekeeper|status|Have ships in an alpha wormhole sys and in a beta wormhole sys.
+Control the Region|status|Have ships in 6 systems.
+Cut Supply Lines|status|Have a ship in a sys with another P's SD.
+Establish a Perimeter|status|Have 4 PDS on the board.
+Forge an Alliance|status|Control 4 cultural planets.
+Form a Spy Network|status|Discard 5 AC.
+Fuel the War Machine|status|Have 3 SD on the board.
+Gather a Mighty Fleet|status|Have 5 DN on the board.
+Learn the Secrets of the Cosmos|status|Have ships in 3 systems that are each adj to an anomaly.
+Master the Laws of Physics|status|Own 4 techs of one color.
+Mine Rare Metals|status|Control 4 hazardous planets.
+Monopolize Production|status|Control 4 industrial planets.
+Occupy the Seat of the Empire|status|Control MR with ≥3 of your ships in its sys.
+Threaten Enemies|status|Have a ship in a sys adj to another P's home sys.
+Defy Space and Time|status|Have units in the wormhole nexus.
+Destroy Heretical Works|status|Purge 2 of your relic fragments (any type).
+Establish Hegemony|status|Control planets with total influence ≥12.
+Foster Cohesion|status|Be neighbors with all other Ps.
+Hoard Raw Materials|status|Control planets with total resources ≥12.
+Mechanize the Military|status|Have a mech on each of 4 planets.
+Occupy the Fringe|status|Have ≥9 GF on a planet without your SD.
+Produce en Masse|status|Have total Production ≥8 in one sys.
+Seize an Icon|status|Control a legendary planet.
+Stake Your Claim|status|Control a planet in a sys that also has a planet controlled by another P.
+Strengthen Bonds|status|Have another P's PN in your play area.
+Dictate Policy|agenda|≥3 laws are in play.
+Drive the Debate|agenda|You or a planet you control is elected.
+
+## agendas: name|type|elect|effect
+# F = For, A = Against. Laws with a holder: the elected P keeps the card.
+Anti-Intellectual Revolution|law|-|F: after researching, a P destroys 1 of their non-ftr ships. A: next strategy phase start, each P exhausts 1 planet per tech they own.
+Classified Document Leaks|law|scored secret|That secret becomes a public objective. No scored secrets: discard, reveal another.
+Committee Formation|law|player|Holder may discard it before a vote that elects a P, to choose the elected P without a vote.
+Conventions of War|law|-|F: no Bombardment vs units on cultural planets. A: Ps who voted Against discard all AC.
+Enforced Travel Ban|law|-|F: alpha/beta wormholes don't work for movement. A: destroy each PDS in or adj to a wormhole sys.
+Executive Sanctions|law|-|F: AC hand limit 3. A: each P discards 1 random AC.
+Fleet Regulations|law|-|F: max 4 CT in fleet pool. A: each P adds 1 CT from reinf to fleet pool.
+Homeland Defense Act|law|-|F: no PDS limit on own planets. A: each P destroys 1 own PDS.
+Imperial Arbiter|law|player|Holder may discard it at end of strategy phase to swap 1 SC with another P.
+Minister of Commerce|law|player|After replenishing comm, holder gains 1 TG per neighbor.
+Minister of Exploration|law|player|Holder gains 1 TG on gaining control of a planet.
+Minister of Industry|law|player|When holder places an SD, their units in that sys may use Production.
+Minister of Peace|law|player|After a P activates a sys with a different P's units, holder may discard it to end that turn at once.
+Minister of Policy|law|player|Holder draws 1 AC at end of status phase.
+Minister of Sciences|law|player|Holder pays no resources to research with the Technology SC.
+Minister of War|law|player|After an action, holder may discard it: return 1 own CT from board to reinf and perform 1 more action.
+Prophecy of Ixth|law|player|Holder's ftrs get +1 combat. On using Production, discard it unless ≥2 ftrs are produced.
+Publicize Weapon Schematics|law|-|F: if any P owns a WS tech, all Ps ignore WS prerequisites; all WS lose Sustain. A: owners of a WS tech discard all AC.
+Regulated Conscription|law|-|F: ftrs and inf are produced 1 per cost instead of 2. A: nothing.
+Shared Research|law|-|F: all units can move through nebulae. A: each P places a CT from reinf in their home sys.
+Wormhole Reconstruction|law|-|F: all alpha and beta wormhole systems are adj. A: each P places a CT from reinf in each wormhole sys with their ships.
+Articles of War|law|-|F: mechs lose printed abilities except Sustain. A: Ps who voted For gain 3 TG.
+Checks and Balances|law|-|F: a P who picks an SC gives it to another P who lacks one (3-4P: lacks two), if able. A: each P readies only 3 planets at end of this agenda phase.
+Nexus Sovereignty|law|-|F: alpha/beta wormholes in the nexus don't work for movement. A: gamma wormhole placed in the MR sys.
+Political Censure|law|player|Holder gains 1 VP and can't play AC; loses the VP if the card is lost.
+Representative Government|law|-|F: planets can't be exhausted for votes; each P has 1 vote per agenda, no extra votes. A: Ps who voted Against exhaust all their cultural planets at next strategy phase start.
+Search Warrant|law|player|Holder draws 2 secrets, then plays with their secrets revealed.
+Archived Secret|directive|player|Elected draws 1 secret.
+Arms Reduction|directive|-|F: each P keeps only 2 DN and 4 CR, destroys the rest. A: next strategy phase start, each P exhausts their tech-specialty planets.
+Colonial Redistribution|directive|non-home planet except MR|Destroy all units on it; its controller chooses a P with the fewest VP, who may place 1 inf there.
+Compensated Disarmament|directive|planet|Destroy all GF on it; its controller gains 1 TG per unit destroyed.
+Economic Equality|directive|-|F: all Ps lose all TG, then gain 5. A: all Ps lose all TG.
+Incentive Program|directive|-|F: reveal an extra stage I public objective. A: an extra stage II.
+Ixthian Artifact|directive|-|F: speaker rolls: 6-10 each P may research 2 techs; 1-5 destroy all units in the MR sys, and each P destroys 3 of their units in each sys adj to MR. A: nothing.
+Judicial Abolishment|directive|law|Discard that law. No laws: discard, reveal another.
+Miscount Disclosed|directive|law|Vote on that law again as if just revealed. No laws: discard, reveal another.
+Mutiny|directive|-|F: each P who voted For gains 1 VP. A: each P who voted For loses 1 VP.
+New Constitution|directive|-|F: discard all laws; next strategy phase start each P exhausts their home planets. A: nothing. No laws: discard, reveal another.
+Public Execution|directive|player|Elected discards all AC, passes the speaker token left if they have it, and can't vote this agenda phase.
+Seed of an Empire|directive|-|F: P with most VP gains 1 VP. A: P with fewest VP gains 1 VP.
+Swords to Plowshares|directive|-|F: each P destroys half their inf (rounded up) on each of their planets and gains 1 TG per inf destroyed. A: each P places 1 inf on each planet they control.
+Unconventional Measures|directive|-|F: Ps who voted For draw 2 AC. A: Ps who voted For discard all AC.
+Wormhole Research|directive|-|F: each P with ships in a wormhole sys may research 1 tech; then destroy all ships in alpha/beta wormhole systems. A: Ps who voted Against lose 1 CT from their sheet.
+Armed Forces Standardization|directive|player|Elected's CTs are set to 3 tactic, 3 fleet, 2 strategy; excess to reinf.
+Clandestine Operations|directive|-|F: each P loses 2 CT from their sheet. A: each P loses 1 fleet CT.
+Covert Legislation|directive|hidden|Speaker secretly draws the next agenda and announces only its possible outcomes; Ps vote on those blind.
+Galactic Crisis Pact|directive|strategy card|Each P may use that SC's secondary without spending a CT; CTs it places come from reinf.
+Minister of Antiques|directive|player|Elected gains 1 relic.
+Rearmament Agreement|directive|-|F: each P places 1 mech on a home planet they control. A: each P replaces all their mechs with inf.
+Research Grant Reallocation|directive|player|Elected gains any 1 tech, then loses 1 fleet CT per prerequisite on it.
+
+## exploration: name|deck|copies|effect
+# ATTACH = stays on the planet. "Mech/inf" = needs your mech there, or remove 1 of your inf there.
+Demilitarized Zone|cultural|1|Your structures there return to reinf, GF go to space. ATTACH: no units can land, be produced or placed there; its card can be traded in agenda phase.
+Dyson Sphere|cultural|1|ATTACH: +2R +1I.
+Freelancers|cultural|3|May produce 1 unit in this sys; influence can pay for it.
+Gamma Wormhole|cultural|1|Place a gamma wormhole in this sys; purge.
+Mercenary Outfit|cultural|3|May place 1 inf on this planet.
+Paradise World|cultural|1|ATTACH: +2I.
+Tomb of Emphidia|cultural|1|ATTACH: +1I; lets the Crown of Emphidia score.
+Cultural Relic Fragment|cultural|9|ACTION: purge 3 cultural fragments: gain 1 relic.
+Abandoned Warehouses|industrial|4|Gain 2 comm, or convert up to 2 comm to TG.
+Biotic Research Facility|industrial|1|ATTACH: green specialty; if it already has one, +1R +1I instead.
+Cybernetic Research Facility|industrial|1|ATTACH: yellow specialty; if it already has one, +1R +1I instead.
+Propulsion Research Facility|industrial|1|ATTACH: blue specialty; if it already has one, +1R +1I instead.
+Functioning Base|industrial|4|Gain 1 comm, or spend 1 TG/comm to draw 1 AC.
+Local Fabricators|industrial|4|Gain 1 comm, or spend 1 TG/comm to place 1 mech on this planet.
+Industrial Relic Fragment|industrial|5|ACTION: purge 3 industrial fragments: gain 1 relic.
+Core Mine|hazardous|3|Mech/inf: +1 TG.
+Expedition|hazardous|3|Mech/inf: ready this planet.
+Volatile Fuel Source|hazardous|3|Mech/inf: +1 CT.
+Lazax Survivors|hazardous|1|ATTACH: +1R +2I.
+Mining World|hazardous|1|ATTACH: +2R.
+Rich World|hazardous|1|ATTACH: +1R.
+Warfare Research Facility|hazardous|1|ATTACH: red specialty; if it already has one, +1R +1I instead.
+Hazardous Relic Fragment|hazardous|7|ACTION: purge 3 hazardous fragments: gain 1 relic.
+Derelict Vessel|frontier|2|Draw 1 secret objective.
+Enigmatic Device|frontier|2|Keep. ACTION: spend 6R and purge: research 1 tech.
+Gamma Relay|frontier|1|Place a gamma wormhole in this sys; purge.
+Ion Storm|frontier|1|Place the ion storm token (alpha or beta side, your choice); it flips after ships use its wormhole.
+Lost Crew|frontier|2|Draw 2 AC.
+Merchant Station|frontier|2|Replenish comm, or convert all your comm to TG.
+Mirage|frontier|1|Put planet Mirage in this sys; gain its card and ready it.
+Unknown Relic Fragment|frontier|3|Counts as a fragment of any type.
+Dead World|frontier|1|Draw 1 relic.
+Entropic Field|frontier|1|+1 CT, +2 TG.
+Keleres Ship|frontier|2|+2 CT.
+Major Entropic Field|frontier|1|+1 CT, +3 TG.
+Minor Entropic Field|frontier|1|+1 CT, +1 TG.
+
+## relics: name|effect
+Dominus Orb|Purge before moving in a tactical action: may move/transport units out of systems with your CTs.
+Maw of Worlds|Start of agenda phase: purge and exhaust all your planets to gain any 1 tech.
+Scepter of Emelpar|exh: spend a CT from reinf instead of your strategy pool.
+Shard of the Throne|+1 VP while held (lost with the card). A P who takes a legendary or home planet from you takes this card.
+Stellar Converter|ACTION: a non-home, non-legendary planet except MR adj to your Bombardment unit is destroyed with all units and attachments; purge.
+The Codex|ACTION: purge to take up to 3 AC of your choice from the discard pile.
+The Crown of Emphidia|exh after a tactical action: explore 1 planet you control. End of status phase, if you control the Tomb of Emphidia: purge for 1 VP.
+The Crown of Thalnos|Each combat round may reroll any of your dice with +1; units that rerolled and still produced no hit are destroyed.
+The Obsidian|On gain draw 1 secret; your secret limit is +1.
+The Prophet's Tears|exh when you research: ignore 1 prerequisite, or draw 1 AC.
+Dynamis Core|+2 comm value. ACTION: gain TG = your comm value, then purge.
+JR-XS455-0|ACTION exh: a P may spend 3R to place a structure on their planet; if they don't, they gain 1 TG.
+Nano-Forge|ACTION: attach to your non-home, non-legendary planet: +2R +2I and it becomes legendary.
+Circlet of the Void|No gravity rift rolls; ignore other anomalies' movement effects. ACTION exh: explore a frontier token in a sys without others' ships.
+Book of Latvinia|On gain research up to 2 techs without prerequisites. ACTION: purge: +1 VP if you control planets with all 4 specialties, else take the speaker token.
+Neuraloop|When a public objective is revealed, purge 1 of your relics to replace it with a random one from any objective deck (a secret then becomes public).
+Metali Void Armaments|In the AFB step you may roll AFB 6(x3).
+The Quantumcore|On gain get your breakthrough. Synergy for all tech colors.
+The Silver Flame|Tradable. ACTION: roll 1 die and purge: 10 = +1 VP; else purge your home sys and its units, and you can't score public objectives. Also brings the Fracture into play.
+Lightrail Ordnance|Your SDs gain Space Cannon 5(x2), also reaching adj systems.
+Metali Void Shielding|Each time your non-ftr ships are hit, 1 of them may Sustain as if it had it.
+The Triad|Spend it like a planet: R and I are each 3 + number of different fragment types you own.
+Heart of Ixth|exh after any die roll: ±1 to it.
+
+## generic_promissory_notes: name|when|effect
+# "Owner" = the P whose color is on the note. You can't play your own.
+Ceasefire|after owner activates a sys with your units|Owner can't move units into it. Return.
+Trade Agreement|when owner replenishes comm|Owner gives you all their comm. Return.
+Political Secret|when agenda revealed|Owner can't vote, play AC or use faction abilities until it's resolved. Return.
+Support for the Throne|on receiving|Goes faceup, +1 VP. If you activate a sys with owner's units, or owner is eliminated: lose the VP and return it.
+Alliance|on receiving|Goes faceup: you can use owner's commander ability if unlocked. Return it if you activate a sys with owner's units.
+
+## legendary_abilities: planet|ability card|effect
+Hope's End|Imperial Arms Vault|exh at end of your turn: place 1 mech on your planet, or draw 1 AC.
+Primor|The Atrament|exh at end of your turn: place up to 2 inf on your planet.
+Mallice|Exterrix Headquarters|exh at end of your turn: +2 TG, or convert all your comm to TG.
+Mirage|Mirage Flight Academy|exh at end of your turn: place up to 2 ftrs in a sys with your ship(s).
+Custodia Vigilia|Custodia Vigilia|While you control MR it has Space Cannon 5 and Production 3. +2 CT when another P gains a VP from Imperial's second part.
+Mecatol Rex|The Galactic Council|exh at end of your turn and discard 1 secret: draw 1 secret.
+Thunder's Edge|Jupiter Brain|On gain get your breakthrough if you lack it. exh at end of your turn: perform 1 action.
+Styx|A Song Like Marrow|+1 VP on gain, -1 VP on loss.
+Ordinian|4X41D "Hyperion" VI|exh when you pass: draw 1 AC and +1 CT.
+Avernus|The Nucleus|ACTION exh: use Muaat's Star Forge without spending a CT.
+Emelpar|The Acropolis|exh at end of your turn: ready another component except an SC.
+Faunus|Maxis Central Control|exh when you pass: gain control of a non-home, non-legendary planet without units or attachments.
+Garbozia|Dok 'N Pic's Salvage Yard|exh when you pass: put 1 discarded AC on this card; purge ACs from it to play them as if from hand.
+Industrex|Aeurex Mechanica|exh when you pass: place 1 ship whose unit upgrade you own in a sys with your ships.
+Tempesta|Ionian Fuel Refinery|exh after you activate a sys: +1 move to 1 of your ships.
+
+## planets: name|tile|R/I|trait|specialty|notes
+# Trait C cultural, H hazardous, I industrial. L = legendary. Home planets are listed with their faction.
+Mecatol Rex|18/112|1/6|-|-|L (TE version)
+Wellon|19|1/2|I|Y|
+Vefut II|20|2/2|H|-|
+Thibah|21|1/1|I|B|
+Tar'Mann|22|1/1|I|G|
+Saudor|23|2/2|I|-|
+Mehar Xull|24|1/3|H|R|
+Quann|25|2/1|C|-|beta wormhole
+Lodor|26|3/1|C|-|alpha wormhole
+New Albion|27|1/1|I|G|
+Starpoint|27|3/1|H|-|
+Tequ'ran|28|2/0|H|-|
+Torkan|28|0/3|C|-|
+Qucen'n|29|1/2|I|-|
+Rarron|29|0/3|C|-|
+Mellon|30|0/2|C|-|
+Zohbat|30|3/1|H|-|
+Lazar|31|1/0|I|Y|
+Sakulag|31|2/1|H|-|
+Dal Bootha|32|0/2|C|-|
+Xxehan|32|1/1|C|-|
+Coorneeq|33|1/2|C|-|
+Resculon|33|2/0|C|-|
+Centauri|34|1/3|C|-|
+Gral|34|1/1|I|B|
+Bereg|35|3/1|H|-|
+Lirta IV|35|2/3|H|-|
+Arnor|36|2/1|I|-|(?) the wiki's tile list swaps R/I with Lor
+Lor|36|1/2|I|-|(?) see Arnor
+Arinam|37|1/2|I|-|
+Meer|37|0/4|H|R|
+Abyz|38|3/0|H|-|
+Fria|38|2/0|H|-|
+Archon Vail|59|1/3|H|B|
+Perimeter|60|2/1|I|-|
+Ang|61|2/0|I|R|
+Sem-Lore|62|3/2|C|Y|
+Vorhal|63|0/2|C|G|
+Atlas|64|3/1|H|-|beta wormhole
+Primor|65|2/1|C|-|L
+Hope's End|66|3/0|H|-|L
+Cormund|67|2/0|H|-|gravity rift
+Everra|68|3/1|C|-|nebula
+Accoen|69|2/3|I|-|
+Jeol Ir|69|2/3|I|-|
+Kraag|70|2/1|H|-|
+Siig|70|0/2|H|-|
+Ba'kal|71|3/2|I|-|
+Alio Prima|71|1/1|C|-|
+Lisis|72|2/2|I|-|
+Velnor|72|2/1|I|R|
+Cealdri|73|0/2|C|Y|
+Xanhact|73|0/1|H|-|
+Vega Major|74|2/1|C|-|
+Vega Minor|74|1/2|C|B|
+Abaddon|75|1/0|C|-|
+Ashtroth|75|2/0|H|-|
+Loki|75|1/2|C|-|
+Rigel I|76|0/1|H|-|
+Rigel II|76|1/2|I|-|
+Rigel III|76|1/1|I|G|
+Mallice|82|0/3|C|-|L, wormhole nexus
+Mirage|token|1/2|C|-|L, from the Mirage frontier card
+Faunus|97|1/3|I|G|L
+Garbozia|98|2/1|H|-|L
+Emelpar|99|0/2|C|-|L
+Tempesta|100|1/1|H|B|L
+Olergodt|101|2/1|CH|YR|
+Andeara|102|1/1|I|B|alpha wormhole
+Vira-Pics III|103|2/3|CH|-|
+Lesab|104|2/1|IH|-|
+New Terra|105|1/1|I|G|
+Tinnes|105|2/1|IH|G|
+Cresius|106|0/1|H|-|
+Lazul Rex|106|2/2|CI|-|
+Hercalor|107|1/0|I|-|
+Tiamat|107|1/2|C|YY|(?) the wiki's tile list says 2/1
+Capha|108|3/0|H|-|
+Kostboth|108|0/1|C|-|
+Bellatrix|109|1/2|C|-|
+Tsion Station|109|1/1|-|-|space station
+Horizon|110|1/2|C|-|
+El'Nath|110|2/0|H|-|
+Luthien VI|110|3/1|H|-|
+Tarana|111|1/2|CI|-|
+Oluz Station|111|1/1|-|-|space station
+Industrex|115|2/0|I|R|L, asteroid field
+Lemox|116|0/3|I|-|entropic scar
+The Watchtower|117|1/1|-|-|space station, asteroid field + gravity rift
+Cocytus|125|3/0|-|-|Fracture, relic; guards 2 CR, 2 inf
+Lethe|126|0/2|-|-|Fracture, relic; guards of the tile: 1 CV, 4 ftr, 1 inf per planet
+Phlegethon|126|1/2|-|-|Fracture, relic; see Lethe
+Styx|127|4/0|-|-|L, Fracture, relic; guards 1 DD, 2 DN, 3 inf
+Thunder's Edge|token|5/1|-|-|L, from the expedition
+Avernus|token|2/0|H|-|L, from Muaat's breakthrough
+Custodia Vigilia|card|2/2|-|-|L, from Keleres's breakthrough; not on the board
+
+## empty_systems: tile|contents
+39|alpha wormhole
+40|beta wormhole
+41|gravity rift
+42|nebula
+43, 80|supernova
+44, 45|asteroid field
+46-50, 77, 78|empty space
+79|asteroid field, alpha wormhole
+81|supernova placed by Muaat's hero
+113|gravity rift, beta wormhole
+114|entropic scar
+
+## galactic_events: name|effect
+# Optional, chosen at setup. Only matters if in play.
+Minor Factions|Home systems of unplayed factions sit in the second ring with 3 neutral inf each; not home systems; their planets have all 3 traits. Control all planets of one: take that faction's alliance (commander) card.
+Total War|Destroying others' units puts comm = their cost on your home planet. ACTION: discard 10 such comm: +1 VP. They move to whoever takes that home sys.
+Age of Commerce|No neighbor requirement for transactions; no comm maximum (refresh adds your comm value); non-faction techs can be shared in transactions, giver keeps theirs.
+Age of Exploration|Relics need only 2 matching fragments; Naaz-Rokha's needn't match. ACTION: exhaust Dark Energy Tap and roll at an edge non-home sys with your ships: 1-4 red tile, 5-10 blue tile is added next to it, touching 2 non-home systems.
+Stellar Atomics|ACTION, once: discard your token from the card to destroy all GF and structures on a non-home planet. Without a token you can't vote or play AC in agenda phase.
+Age of Fighters|All start with Fighter II (Naalu: Hybrid Crystal Fighter II). Ftrs counting against fleet pool have capacity 1 but can't carry ftrs. Destroyed non-ftr ships are purged.
+Civilized Society|All public objectives are faceup, no limit on publics scored per status phase. The game ends at the end of the status phase where someone reaches the VP goal; most VP wins, tie: total planet influence + TG.
+Dangerous Wilds|Hazardous planets start with neutral inf = their resources, replenished each round while uncontrolled. Gaining one from the deck: may research 1 tech, ignoring prerequisites up to its resources.
+Call of the Void|+1 CT after moving units into a Fracture sys; +1 move to all your ships when activating one.
+Hidden Agenda|In agenda phase only the speaker talks, no transactions, votes are secret; the speaker reveals only totals. Argent's votes are public.
+Wild, Wild Galaxy|Direct Hit also hits mechs; Flank Speed +2; Maneuvering Jets cancels all; Morale Boost +2; Sabotage also takes the card; Shields Holding works in ground combat; Skilled Retreat places no CT; War Machine cost -5; Diplomatic Pressure 3 PN; Stellar Converter and Nova Seed can target anything.
+Cultural Exchange Program|Each P gets the leaders of a random faction in play, commander unlocked. Firmament instead starts with the relic The Obsidian.
+Cosmic Phenomenae|Nebula defender +3; ftrs without move don't fight in asteroid fields; Production +1 in/adj to supernovas; gravity rifts may give +1 extra move but remove on 1-5; entropic scars are adj to each other.
+Advent of the War Sun|All others gain the War Sun tech. Muaat purges its PN, unlocks its commander and starts with 1 more WS.
+Mercenaries for Hire|ACTION: spend 3 TG to gain the top (visible) alliance card of an unplayed faction.
+Rapid Mobilization|Fracture in play from the start; each P gets inf and control of planets adj to home, an extra SD, FS + 3 ftrs, their breakthrough and 1 tech (Nomad 2).
+Weird Wormholes|After a ship uses an alpha/beta/gamma wormhole roll: 1-5 it becomes the previous, 6-10 the next type in the order ftr, DD, CR, DN, CV, FS, WS.
+Monuments to the Ages|Instead of placing a structure on a non-home planet, spend 5 TG for a monument (max 3 in play). Each gets 1 comm per status phase; worth 1 VP to the planet's controller per 3 comm.
+Zealous Orthodoxy|First P with 2 scored secrets: +1 VP, and everyone gains that faction's commander ability.
+Conventions of War Abandoned|Each Bombardment hit destroys 3 units. Owners of X-89: ACTION exh to purge a planet in a sys with your Bombardment unit. All home planets purged = eliminated.
+
+## faction_extras: name|type|effect
+Enervate|plot (Firmament/Obsidian)|Use secondaries of the puppeted P's SCs without CT; for Leadership use the primary.
+Siphon|plot (Firmament/Obsidian)|When the puppeted P gains comm, you gain that many TG.
+Seethe|plot (Firmament/Obsidian)|On reveal destroy all units on a non-home planet of the puppeted P; each status phase start destroy 1 of their inf.
+Assail|plot (Firmament/Obsidian)|+1 to your combat and unit ability rolls vs the puppeted P.
+Extract|plot (Firmament/Obsidian)|On reveal gain 1 non-faction tech of the puppeted P. When they gain one, you may spend 4R to gain it too.
+Ocean card|Deepwrought (Deep Abyss, Brine Pool, Coral Reef, Ice Shelf, Lost Fleet)|Spend like a 1/1 planet.
+
+## factions: per faction, lines of kind|name|text
+# start: comm value; home planets R/I; starting units (each also has 1 SD); starting tech. unit = faction version of a standard unit, given as cost/combat/move/capacity. All FS cost 8 and Sustain; all mechs cost 2, combat 6 and Sustain unless stated. Heroes unlock at 3 scored objectives and are purged after use. Agents exhaust when used. synergy = the breakthrough's two linked colors.
+
+### The Arborec
+start|comm 3|Nestphar 3/2; 1 CV, 1 CR, 2 ftr, 4 inf, 1 PDS; Magen Defense Grid
+ability|Mitosis|Your SDs can't produce inf. Start of status phase: place 1 inf on your planet.
+unit|Letani Warrior I|1(x2)/8 inf with Production 1.
+tech|Letani Warrior II|unit, GG: 1(x2)/7, Production 2; destroyed: 6+ returns home next turn.
+tech|Bioplasmosis|G, GG: end of status phase move any inf from your planets to your planets in the same or adj systems.
+note|Stymie|After another P moves ships into a sys with your units: place their CT from reinf in any non-home sys. Return.
+flagship|Duha Menaimon|7(x2)/1/5. After you activate its sys: produce up to 5 units there.
+mech|Letani Behemoth|Production 2, Planetary Shield. Deploy: on Mitosis replace 1 inf with this.
+agent|Letani Ospha|ACTION: a P may replace 1 of their non-ftr ships with one costing up to 2 more.
+commander|Dirzuga Rophal|Unlock 12 GF on your planets. After another P activates a sys with your Production unit: produce 1 unit there.
+hero|Letani Miasmiala|ACTION: produce any units in any systems with your GF.
+breakthrough|Psychospore|synergy RG. ACTION exh: return your CT from a sys with your inf, place 1 inf there.
+
+### The Argent Flight
+start|comm 3|Valk 2/0, Avar 1/1, Ylir 0/2; 1 CV, 2 DD, 2 ftr, 5 inf, 1 PDS; 2 of Neural Motivator, Sarween Tools, Plasma Scoring
+ability|Zeal|You vote first; when voting, +1 vote per P in the game.
+ability|Raid Formation|Each AFB hit beyond opp's ftrs damages 1 of their Sustain ships.
+unit|Strike Wing Alpha I|1/8/2/1 DD, AFB 9(x2).
+tech|Strike Wing Alpha II|unit, RR: 1/7/2/1, AFB 6(x3); AFB rolls of 9-10 also destroy 1 opp inf in space.
+tech|Aerie Hololattice|Y, Y: others can't move ships through systems with your structures. Planets with your structures have Production 1.
+note|Strike Wing Ambuscade|When your units roll for a unit ability: +1 die for one. Return.
+flagship|Quetzecoatl|7(x2)/1/3. Others can't Space Cannon your ships here.
+mech|Aerie Sentinel|Doesn't count against capacity when transported or in space with your capacity ships.
+agent|Trillossa Aun Mirik|When a P produces GF, they may place them on their planets in that and adj systems.
+commander|Trrakan Aun Zulok|Unlock 6 units with AFB, Space Cannon or Bombardment. Unit ability rolls: +1 die for one unit.
+hero|Mirik Aun Sissiri|ACTION: move any of your ships to systems with your CTs and no others' ships.
+breakthrough|Wing Transfer|synergy BY. On activating a sys with only your units: may place CTs from reinf in adj systems with only your units; at the end move ships freely among them.
+
+### The Barony of Letnev
+start|comm 2|Arc Prime 4/0, Wren Terra 2/1; 1 DN, 1 CV, 1 DD, 1 ftr, 3 inf; Antimass Deflectors, Plasma Scoring
+ability|Munitions Reserves|Start of each space combat round: spend 2 TG to reroll any of your dice that round.
+ability|Armada|Fleet limit is fleet pool + 2.
+tech|L4 Disruptors|Y, Y: no Space Cannon against your units during invasion.
+tech|Non-Euclidean Shielding|R, RR: your Sustain cancels 2 hits.
+note|War Funding|After both sides roll in space combat: reroll all opp's dice and any of yours. Return.
+flagship|Arc Secundus|5(x2)/1/3, Bombardment 5(x3). Others lose Planetary Shield here. Repairs at each space combat round start.
+mech|Dunlain Reaper|Deploy: start of ground combat round, 2R to replace 1 inf with this.
+agent|Viscount Unlenn|Start of a space combat round: 1 ship rolls +1 die.
+commander|Rear Admiral Farran|Unlock 5 non-ftr ships in 1 sys. +1 TG when your unit sustains.
+hero|Darktalon Treilla|ACTION: no fleet limit for you this round.
+breakthrough|Gravleash Maneuvers|synergy BR. Before space combat rolls: +X to 1 ship's rolls, X = your ship types in it. Non-ftr ships move as fast as the fastest one moving from their start sys.
+
+### The Clan of Saar
+start|comm 3|Lisis II 1/0, Ragh 2/1; 2 CV, 1 CR, 2 ftr, 4 inf; Antimass Deflectors
+ability|Scavenge|+1 TG when you gain a planet.
+ability|Nomadic|You can score objectives without controlling your home planets.
+unit|Floating Factory I|SD in space, move 1, capacity 4, Production 5; moves and retreats like a ship; destroyed if blockaded.
+tech|Floating Factory II|unit, YY: move 2, capacity 5, Production 7.
+tech|Chaos Mapping|B, B: others can't activate asteroid fields with your ships. Start of your turn: produce 1 unit in a sys with your Production unit.
+note|Ragh's Call|After you commit units to a planet: move all Saar GF there to a planet Saar controls. Return.
+flagship|Son of Ragh|5(x2)/1/3, AFB 6(x4).
+mech|Scavenger Zeta|Deploy: on gaining a planet, 1 TG to place this there.
+agent|Captain Mendosa|After a P activates a sys: 1 of their ships gets the highest move value on the board.
+commander|Rowl Sarrig|Unlock 3 SD on board. Produced ftrs/inf may go to any of your unblockaded SDs.
+hero|Gurno Aggero|ACTION: destroy all others' inf and ftrs in a sys adj to your SD.
+breakthrough|Deorbit Barrage|synergy BR. ACTION exh: spend X resources; planet up to 2 systems from an asteroid field with your ships: X dice, each 4+ hits a GF there.
+
+### The Council Keleres
+start|comm 2|Home, CTs and hero of an unused Mentak, Xxcha or Argent; 2 CV, 1 CR, 2 ftr, 2 inf; 2 non-faction techs owned by others
+ability|The Tribunii|At setup choose a Keleres hero of an unused faction; take that faction's home sys and tokens.
+ability|Council Patronage|Start of strategy phase: replenish comm, then +1 TG.
+ability|Law's Order|Start of any P's turn: spend 1 TG or comm to blank all laws until that turn ends.
+tech|Executive Order|Y, Y (?) one wiki page says YY: ACTION exh: draw top or bottom agenda, vote now as if you were speaker; you can spend TG and resources as votes.
+tech|Agency Supply Network|Y, YY: once per action, when you use a unit's Production, also use another of your units' Production in any sys.
+note|Keleres Rider|RIDER, reward: 1 AC and 2 TG. Return.
+flagship|Artemiris|7(x2)/1/6. Others must spend 2I to activate its sys.
+mech|Omniopiares|Others must spend 1I to commit GF to its planet.
+agent|Xander Alexin Victori III|Any time: a P may spend comm as TG.
+commander|Suffi An|Unlock: spend 1 TG after playing an ACTION-type AC. After a component action you may perform another action.
+hero|Kuuasi Aun Jalatai|(Argent) Start of a space combat round where you control a planet: place your FS and up to 2 CR/DD there.
+hero|Odlynn Myrr|(Xxcha) After agenda revealed: up to 6 extra votes; predict an outcome; per P who abstains or votes otherwise +1 TG and +1 CT.
+hero|Harka Leeds|(Mentak) ACTION: draw 3 ACs with component actions from the deck.
+breakthrough|I.I.H.Q. Modernization|synergy YG. Gain Custodia Vigilia. You are neighbors with all Ps with units/planets in or adj to the MR sys.
+
+### The Crimson Rebellion
+start|comm 2|Ahk Creuxx 4/2 (epsilon wormhole); 1 CV, 2 DD, 3 ftr, 4 inf, 1 PDS; 1 red or blue tech without prerequisites; starts with its breakthrough
+ability|Sundered|You can use only epsilon wormholes. Others' units entering your home sys are destroyed.
+ability|Incursion|When you activate a sys with a breach, may flip it. Active breach systems are adj to each other. End of status phase: a P with ships at an active breach may remove it.
+ability|The Sorrow|Tile 94 with an inactive breach takes your home's place on the board and isn't a home sys.
+unit|Exile I|1/8/2/- DD, AFB 9(x2). After any combat in or adj to its sys: may place an inactive breach there.
+tech|Exile II|unit, RR: 1/7/2/-, AFB 6(x3); within 2 systems, breach may be active or inactive.
+tech|Subatomic Splicer|Y, Y: when your ship is destroyed you may produce one of that type at a home SD.
+note|Sever|ACTION: keep; put the sever token in a sys with your units: its wormholes don't work for movement. Return at end of status phase.
+flagship|Quietus|5(x2)/1/3. At an active breach: others' units in active breach systems lose unit abilities.
+mech|Revenant|Deploy: when you commit GF in a tactical action at an active breach, commit 1 mech even with no units there.
+agent|Ahk Ravin|ACTION: a P may swap 2 of their ships between any systems, with transport.
+commander|Ahk Siever|Unlock (?): place a breach in a sys with another P's unit (faction page), or resolve a combat with a P (leaders page). End of any combat between Ps: gain 1 comm or convert 1.
+hero|Homesick Phantom|Produced ships may go on this card; at the start of a space combat purge it to place them all in the active sys.
+breakthrough|Resonance Generator|synergy BR. +1 move to ships starting in home or at active breaches. ACTION exh: flip a breach or place an active one in a non-home sys with your units.
+
+### The Deepwrought Scholarate
+start|comm 3|Ikatena 4/4; 1 DN, 1 CV, 4 ftr, 3 inf; research twice at setup
+ability|Research Team|When GF are committed to a planet with your non-coexisting units, you may choose to coexist.
+ability|Oceanbound|When you begin coexisting on a planet gain a readied ocean card; max one per planet where you coexist.
+tech|Radical Advancement|G, G: start of status phase may swap a non-upgrade tech for one of the same color with exactly 1 more prerequisite.
+tech|Hydrothermal Mining|G, G: start of status phase +1 TG per ocean card in play.
+note|Share Knowledge|ACTION: keep; gain 1 non-faction, non-upgrade tech Deepwrought owns. Both go back at end of status phase.
+flagship|D.W.S. Luminous|7(x2)/1/6. May move through systems with your units even if others are there, +1 move for each.
+mech|Eanautic|Production 1. When another P activates its sys while it coexists: may move it and your inf there to your home planet.
+agent|Doctor Carrina|When another P researches: they may ignore 1 prerequisite; if so you may place 1 coexisting inf on their non-home planet.
+commander|Aello|Unlock: an ocean card in play. When another P spends resources to research, they may pay 1 less; then you gain 1 comm or convert 1.
+hero|Ta Zern|ACTION: purge a non-upgrade tech from your cards and from everyone's; each P who lost an owned one researches another.
+breakthrough|Visionaria Select|synergy YG. ACTION exh: each other P may pay 3 TG and give you 1 PN to research a non-faction, non-upgrade tech; you gain those techs too.
+
+### The Embers of Muaat
+start|comm 4|Muaat 4/1; 1 WS, 2 ftr, 4 inf; Plasma Scoring
+ability|Star Forge|ACTION: spend 1 strategy CT: place 2 ftrs or 1 DD in a sys with your WS.
+ability|Gashlai Physiology|Your ships can move through supernovas (into them only with Magmus Reactor).
+unit|Prototype War Sun I|12/3(x3)/1/6 WS, Sustain, Bombardment 3(x3), cancels others' Planetary Shield in its sys.
+tech|Prototype War Sun II|unit, RRRY: 10/3(x3)/3/6, otherwise the same.
+tech|Magmus Reactor|R, RR: your ships can move into supernovas. Supernovas with your units have Production 5 for you.
+note|Fires of the Gashlai|ACTION: remove 1 Muaat fleet CT, gain your war sun tech. Return.
+flagship|The Inferno|5(x2)/1/3. ACTION: spend 1 strategy CT: place 1 CR in its sys.
+mech|Ember Colossus|When you Star Forge in this or an adj sys: may place 1 inf with it.
+agent|Umbat|ACTION: a P may produce up to 2 units of cost ≤4 each in a sys with their WS or FS.
+commander|Magmus|Unlock: produce a WS. +1 TG whenever you spend a strategy CT.
+hero|Adjudicator Ba'al|After you move a WS into a non-home sys except MR: destroy all others' units there and turn it into a supernova; its planets are purged.
+breakthrough|Stellar Genesis|synergy RY. Place planet Avernus in a non-home sys adj to your planet; gain it readied. It may move along with a WS moving out of or through its sys to a non-home sys.
+
+### The Emirates of Hacan
+start|comm 6|Arretze 2/0, Hercant 1/1, Kamdorn 0/1; 2 CV, 1 CR, 2 ftr, 4 inf; Antimass Deflectors, Sarween Tools
+ability|Masters of Trade|Trade secondary costs no CT.
+ability|Guild Ships|You can trade with non-neighbors.
+ability|Arbiters|ACs can be part of your transactions.
+tech|Production Biomes|G, GG: ACTION exh, spend 1 strategy CT: +4 TG, another P +2 TG.
+tech|Quantum Datahub Node|Y, YYY: end of strategy phase may spend 1 strategy CT and give a P 3 TG to swap SCs with them.
+note|Trade Convoys|ACTION: keep; you can trade with non-neighbors. Return if you activate a sys with Hacan units.
+flagship|Wrath of Kenara|7(x2)/1/3. After a space combat die here: 1 TG for +1 to it.
+mech|Pride of Kenara|Its planet's card can be traded; then move your units there to another planet of yours.
+agent|Carth of Golden Sands|Action phase: gain 2 comm, or replenish another P's comm.
+commander|Gila the Silvertongue|Unlock 10 TG. When voting: 2 votes per TG spent.
+hero|Harrugh Gefhara|On Production: all your units cost 0 for that use.
+breakthrough|Auto-Factories|synergy RY. When you produce ≥3 non-ftr ships: +1 fleet CT.
+
+### The Empyrean
+start|comm 4|The Dark 3/4 (nebula); 2 CV, 1 DD, 2 ftr, 4 inf; Dark Energy Tap
+ability|Voidborn|Nebulae don't affect your ships' movement.
+ability|Aetherpassage|After a P activates a sys you may let their ships move through yours.
+ability|Dark Whispers|You have 2 faction PNs.
+tech|Aetherstream|B, BB: after you or a neighbor activates a sys adj to an anomaly, you may give that P's ships +1 move.
+tech|Voidwatch|G, G: a P who moves ships into a sys with your units must give you 1 PN if able.
+note|Dark Pact|ACTION: keep; when you give Empyrean comm equal to your maximum, both gain 1 TG. Return if you activate a sys with their units.
+note|Blood Pact|ACTION: keep; when you and Empyrean vote for the same outcome, +4 votes. Return if you activate a sys with their units.
+flagship|Dynamo|5(x2)/1/3. After any P's unit in or adj to its sys sustains: 2I to repair that unit.
+mech|Watcher|Remove it from a sys with or adj to another P's units to cancel an AC that P plays.
+agent|Acamar|After a P moves ships into a planetless sys: they gain 1 CT.
+commander|Xuange|Unlock: neighbors with all Ps. After another P moves ships into a sys with your CT: may return that CT to reinf.
+hero|Conservator Procyon|ACTION: put frontier tokens in all planetless systems without one, then explore each where you have ships.
+breakthrough|Void Tether|synergy GB. On activating a sys with or adj to your unit/planet: place or move a tether on one of its borders; others don't treat those 2 systems as adj unless you allow it.
+
+### The Federation of Sol
+start|comm 4|Jord 4/2; 2 CV, 1 DD, 3 ftr, 5 inf; Neural Motivator, Antimass Deflectors
+ability|Orbital Drop|ACTION: spend 1 strategy CT: place 2 inf on your planet.
+ability|Versatile|+1 extra CT in status phase.
+unit|Spec Ops I|1(x2)/7 inf.
+tech|Spec Ops II|unit, GG: 1(x2)/6; destroyed: 5+ returns home next turn.
+unit|Advanced Carrier I|3/9/1/6 CV.
+tech|Advanced Carrier II|unit, BB: 3/9/2/8 with Sustain.
+note|Military Support|Start of Sol's turn: Sol loses 1 strategy CT if able; you may place 2 inf on your planet. Return.
+flagship|Genesis|5(x2)/1/12. End of status phase: place 1 inf in its space area.
+mech|ZS Thunderbolt M2|Deploy: after Orbital Drop, 3R to place this on that planet.
+agent|Evelyn Delouis|Start of a ground combat round: 1 GF rolls +1 die.
+commander|Claire Gibson|Unlock: planets with 12 total resources. Start of ground combat on your planet: may place 1 inf there.
+hero|Jace X. 4th Air Legion|ACTION: return all your CTs from the board to reinf.
+breakthrough|Bellum Gloriosum|synergy YG. When you produce a ship with capacity, also produce GF/ftrs up to its capacity outside the Production limit.
+
+### The Firmament
+start|comm 3|Cronos 2/1, Tallin 1/2; 1 CV, 1 CR, 1 DD, 3 ftr, 3 inf; 1 green or yellow tech without prerequisites
+ability|Plots Within Plots|You can score secrets others have scored if you meet them; outside all limits, no VP, but you place a facedown plot card with that P's control token (they are its puppeted P).
+ability|Puppets of the Blade|With ≥1 plot in play. ACTION: purge your Firmament sheet, leaders, planet cards and PN; become The Obsidian.
+tech|Plane Splitter|Y, YY: on gain bring the Fracture into play. Flips when you become Obsidian.
+tech|Neural Parasite|G, GG: start of status phase may place 1 inf on your home planet. Flips when you become Obsidian.
+note|Black Ops|On receiving: Firmament may place a plot with your token; you gain 2 CT and 2 TG; purge.
+flagship|Heaven's Eye|5(x2)/1/3. If the active sys has units of a P on your plots: +1 move, and it repairs after each combat round.
+mech|Viper EX-23|When GF are committed to its planet, you may choose to coexist.
+agent|Myru Vos|When a P moves ships: no Space Cannon against them; if not transporting, they can pass others' ships.
+commander|Captain Aroz|Unlock 1 plot in play. For secrets, planets in systems with your ships count as controlled.
+hero|Sharsiss|ACTION: play a plot with any other P's token; may add another P's token to one of your plots.
+breakthrough|The Sowing|synergy YG. On gain and at start of status phase: may put up to 3 of your TG on it. Flips to The Reaping.
+
+### The Obsidian
+start|comm 3|Cronos Hollow 3/0, Tallin Hollow 3/0; not chosen at setup, only entered from The Firmament
+ability|The Blade's Orchestra|On entering play flip your home, double-sided components and plots; ready both home planets if you control them.
+ability|Marionettes|Ps whose tokens are on a plot are puppeted for it.
+tech|Plane Splitter (Obsidian)|Y: start of your strategic action may move an ingress token to a sys with or adj to your units. Can't be researched.
+tech|Neural Parasite (Obsidian)|G: start of your turn destroy 1 other P's inf in or adj to a sys with your inf. Can't be researched.
+note|Malevolency|End of your tactical action: 1I to pass it to a neighbor (also usable by Obsidian). End of status phase: a non-Obsidian holder loses 1 fleet CT.
+flagship|Heaven's Hollow|5(x3)/1/3.
+mech|Viper Hollow|If it coexisted when it flipped: you gain the planet, the other P's units now coexist.
+agent|Vos Hollow|When a P's ship is destroyed in combat: their opponent destroys one of the same type there.
+commander|Aroz Hollow|Unlock: units in the Fracture. +1 to your combat rolls in the Fracture.
+hero|Sharsiss Hollow|ACTION: ready all your planets.
+breakthrough|The Reaping|synergy YG. +1 TG on it per combat won vs a puppeted P. Start of status phase: take them and gain the same number again.
+
+### The Ghosts of Creuss
+start|comm 4|Creuss 4/2 (off-board, delta wormhole via Creuss Gate); 1 CV, 2 DD, 2 ftr, 4 inf; Gravity Drive
+ability|Quantum Entanglement|For you all alpha and beta wormhole systems are adj; can't be prevented.
+ability|Slipstream|+1 move to your ships starting in home or in alpha/beta wormhole systems on your tactical actions.
+ability|Creuss Gate|Tile 17 takes your home's place on the board and isn't a home sys.
+tech|Wormhole Generator|B, BB: ACTION exh: place/move a Creuss wormhole token to a sys with your planet, or a non-home sys without others' ships.
+tech|Dimensional Splicer|R, R: start of space combat in a wormhole sys with your ships: 1 hit, you assign it.
+note|Creuss Iff|Start of your turn: place/move a Creuss wormhole token (same limits as Wormhole Generator). Return.
+flagship|Hil Colish|5/1/3. Its sys has a delta wormhole. May move before or after your other ships.
+mech|Icarus Drive|After any P activates a sys: remove it to place/move a Creuss wormhole token there.
+agent|Emissary Taivra|After a P activates a sys with a non-delta wormhole: it is adj to all wormhole systems this tactical action.
+commander|Sai Seravus|Unlock: units in 3 alpha/beta wormhole systems. Each capacity ship that moved through a wormhole may get 1 ftr, if capacity allows.
+hero|Riftwalker Meian|ACTION: swap two systems that have wormholes or your units; not the Creuss sys or the nexus.
+breakthrough|Particle Synthesis|synergy BY. Each wormhole in systems with your ships has Production 1 for you. Production there costs -1 per wormhole.
+
+### The L1Z1X Mindnet
+start|comm 2|[0.0.0] 5/0; 1 DN, 1 CV, 3 ftr, 5 inf, 1 PDS; Neural Motivator, Plasma Scoring
+ability|Assimilate|On gaining a planet replace its PDS and SD with yours.
+ability|Harrow|After each ground combat round your ships may bombard opp's GF there.
+unit|Super-Dreadnought I|4/5/1/2 DN, Sustain, Bombardment 5.
+tech|Super-Dreadnought II|unit, BBY: 4/4/2/2, Sustain, Bombardment 4, immune to Direct Hit.
+tech|Inheritance Systems|Y, YY: exh and spend 2R when researching: ignore all prerequisites.
+note|Cybernetic Enhancements|When you gain CTs in status phase: +1 CT. Return.
+flagship|[0.0.1]|5(x2)/1/5. Hits from it and your DNs here must go to non-ftr ships if able.
+mech|Annihilator|Bombardment 8, usable like a ship on planets in its sys while not in ground combat.
+agent|I48S|After a P activates a sys: they may replace 1 of their inf there with a mech.
+commander|2RAM|Unlock 4 DN on board. Planetary Shield doesn't stop your Bombardment.
+hero|The Helmsman|ACTION: move your FS and any DNs to one sys without others' ships.
+breakthrough|Fealty Uplink|synergy RG. On gaining a planet place inf = its influence there.
+
+### Last Bastion
+start|comm 1|Ordinian 0/0 (legendary), Revelation 1/2 (space station), nebula; 1 DN, 1 CV, 1 CR, 2 ftr, 3 inf; 1 blue or yellow tech without prerequisites
+ability|Liberate|On gaining a planet: ready it if your inf there ≥ its resources; else place 1 inf there.
+ability|Galvanize|Galvanized units (token, max 1 each) roll +1 die in combat and unit abilities.
+ability|Phoenix Standard|End of combat: may galvanize 1 of your units that took part.
+unit|4X41C "Helios" V1|SD: Production = resources + 2; its planet has +1R; 3 ftrs ignore capacity.
+tech|4X41C "Helios" V2|unit, YY: Production = resources + 4; its planet has +2R.
+tech|Proxima Targeting VI|R, R: each of your galvanized units present cancels 1 Bombardment hit on your GF. Start of a ground combat round: may roll Bombardment 8(x3) at opp's GF, then the same against your own.
+note|Raise the Standard|End of a combat: galvanize 1 of your units that took part. Return.
+flagship|The Egeiro|9/1/3, Production 1. +1 to its combat rolls per non-home sys with a planet you control.
+mech|A3 Valiance|If destroyed while galvanized: galvanize up to 3 of your inf in its sys.
+agent|Dame Briar|When a P's unit is destroyed: galvanize another of their units in that sys.
+commander|Nip and Tuck|Unlock 3 galvanized units on board. Your ACs can't be Sabotaged; Nekro can't put assimilator tokens on your components.
+hero|Lyra Keen|When your galvanized unit is destroyed: roll 1 die per other P's unit in its sys; each ≥ that unit's combat value destroys it.
+breakthrough|The Icon|synergy RY. exh when producing ships: place them in a sys with your CT, your GF and no others' ships.
+
+### The Mahact Gene-Sorcerers
+start|comm 3|Ixth 3/5; 1 DN, 1 CV, 1 CR, 2 ftr, 3 inf; Bio-Stims, Predictive Intelligence
+ability|Edict|On winning a combat: put 1 of opp's CTs from reinf in your fleet pool if none of theirs is there; it raises your fleet limit but can't be redistributed.
+ability|Imperia|You can use the unlocked commander of each P whose CT is in your fleet pool.
+ability|Hubris|You have no Alliance PN and can't receive others'.
+unit|Crimson Legionnaire I|1(x2)/8 inf; when destroyed gain 1 comm or convert 1.
+tech|Crimson Legionnaire II|unit, GG: 1(x2)/7; as above, and it always returns home next turn.
+tech|Genetic Recombination|G, G: exh before a P votes: they cast ≥1 vote for your chosen outcome or lose 1 fleet CT.
+note|Scepter of Dominion|Start of strategy phase: choose a non-home sys with your units; each other P with a CT on Mahact's sheet places a CT from reinf there. Return.
+flagship|Arvicon Rex|5(x2)/1/3. +2 combat vs an opp whose CT isn't in your fleet pool.
+mech|Starlancer|After a P whose CT is in your fleet pool activates its sys: give it back to them to end their turn.
+agent|Jae Mir Kan|When paying for an SC secondary: use 1 of the AP's CTs from the board instead.
+commander|Il Na Viroset|Unlock 2 other factions' CTs in your fleet pool. You can activate systems with your own CT; then both CTs return to reinf and your turn ends.
+hero|Airo Shir Aur|ACTION: move all units in one sys's space to an adj sys with a different P's ships; they fight, no retreats.
+breakthrough|Vaults of the Heir|synergy YG. ACTION exh: purge 1 of your techs: gain 1 relic.
+
+### The Mentak Coalition
+start|comm 2|Moll Primus 4/1; 1 CV, 2 CR, 3 ftr, 4 inf, 1 PDS; Sarween Tools, Plasma Scoring
+ability|Ambush|Start of space combat: roll for up to 2 of your CR/DD; each ≥ its combat value is a hit.
+ability|Pillage|After a neighbor gains TG or finishes a transaction with ≥3 TG: may take 1 of their TG or comm.
+tech|Salvage Operations|Y, YY: after a space combat +1 TG; if you won, may produce 1 ship there of a type destroyed in it.
+tech|Mirror Computing|Y, YYY: your TG are worth 2 resources or influence.
+note|Promise of Protection|ACTION: keep; Mentak can't Pillage you. Return if you activate a sys with Mentak units.
+flagship|Fourth Moon|7(x2)/1/3. Others' ships here can't Sustain.
+mech|Moll Terminus|Others' GF on its planet can't Sustain.
+agent|Suffi An|After Pillage: you and that P each draw 1 AC.
+commander|S'Ula Mentarion|Unlock 4 CR on board. After winning a space combat: opp gives you 1 PN.
+hero|Ipswitch, Loose Cannon|Start of your space combat: for each other P's ship destroyed in it, place one of that type there.
+breakthrough|The Table's Grace|synergy YG. With Cruiser II it becomes Corsair: CR 2/6/3/2; can pass others' ships if the active sys has another P's non-ftr ships.
+
+### The Naalu Collective
+start|comm 3|Maaluuk 0/2, Druaa 3/1; 1 CV, 1 CR, 1 DD, 3 ftr, 4 inf, 1 PDS; Neural Motivator, Sarween Tools
+ability|Telepathic|End of strategy phase: your initiative becomes 0 (first).
+ability|Foresight|After another P moves ships into your ships' sys: may put 1 strategy CT in an adj sys without others' ships and move your ships there.
+unit|Hybrid Crystal Fighter I|1(x2)/8 ftr.
+tech|Hybrid Crystal Fighter II|unit, GB: 1(x2)/7, move 2, moves alone; excess over capacity counts as half a ship.
+tech|Neuroglaive|G, GGG: a P who activates a sys with your ships loses 1 fleet CT.
+note|Gift of Prescience|End of strategy phase: you get initiative 0 this round and Naalu can't use Telepathic. Return at end of status phase.
+flagship|Matriarch|9(x2)/1/6. In invasions here ftrs can fight as GF, then return to space.
+mech|Iconoclast|Deploy: when another P gains a relic, place this on your planet.
+agent|Z'eu|After any P's CT is placed in a sys: return it to that P's reinf.
+commander|M'aban|Unlock: GF in or adj to the MR sys. Any time: see neighbors' PNs and the top and bottom agenda.
+hero|The Oracle|End of status phase: each other P gives you 1 PN.
+breakthrough|Mindsieve|synergy RG. May give the AP a PN instead of a CT for their SC's secondary.
+
+### The Naaz-Rokha Alliance
+start|comm 3|Naazir 2/1, Rokha 1/2; 2 CV, 1 DD, 2 ftr, 3 inf, 1 mech; Psychoarchaeology, AI Development Algorithm
+ability|Distant Suns|Exploring a planet with your mech: draw 1 extra card, resolve one.
+ability|Fabrication|ACTION: purge 2 same-type fragments for 1 relic, or 1 fragment for 1 CT.
+tech|Supercharge|R, R: exh at start of a combat round: +1 to your combat rolls.
+tech|Pre-Fab Arcologies|G, GGG: ready a planet after you explore it.
+note|Black Market Forgery|ACTION: purge 2 same-type fragments: gain 1 relic. Return.
+flagship|Visz el Vir|9(x2)/1/4. Your mechs here roll +1 die.
+mech|Eidolon|Combat 6(x2). In space at the start of space combat it flips to Z-Grav Eidolon: a ship with combat 8(x2), flips back after.
+agent|Garv and Gunn|End of a P's turn: they may explore 1 of their planets.
+commander|Dart and Tai|Unlock 3 mechs in 3 systems. On taking a planet from another P: may explore it.
+hero|Hesh and Prit|ACTION: gain 1 relic and use up to 2 readied/unchosen SCs' secondaries, paying CTs from reinf.
+breakthrough|Absolute Synergy|synergy GB. With 4 mechs in one sys return 3 to flip it: Eidolon Maximum, ship and GF, combat 4(x4), move 3, Sustain, repairs each combat round, immune to unit ability hits. You can't get other mechs; it flips back when lost.
+
+### The Nekro Virus
+start|comm 3|Mordai II 4/0; 1 DN, 1 CV, 1 CR, 2 ftr, 2 inf; Dacxive Animators, Valefar Assimilator X and Y
+ability|Galactic Threat|You can't vote. Once per agenda phase predict an outcome; if right gain 1 tech of a P who voted for it.
+ability|Technological Singularity|Once per combat after an opp's unit is destroyed: gain 1 tech they own.
+ability|Propagation|You can't research; gain 3 CT instead.
+tech|Valefar Assimilator X|No prerequisites: instead of gaining a P's tech, put the X token on their faction tech; this copies its text.
+tech|Valefar Assimilator Y|Same as X with the Y token.
+note|Antivirus|Start of a combat: keep; Nekro can't use Technological Singularity on you. Return if you activate a sys with Nekro units.
+flagship|The Alastor|9(x2)/1/3. Start of space combat: any of your GF here fight as ships.
+mech|Mordred|+2 combat vs an opp with an X or Y token on their tech.
+agent|Nekro Malleon|Action phase: a P may discard 1 AC or spend 1 CT for 2 TG.
+commander|Nekro Acidos|Unlock 3 techs (an Assimilator counts only when its token is placed). After gaining a tech: may draw 1 AC.
+hero|UNIT.DSGN.FLAYESH|ACTION: tech-specialty planet in a sys with your units: destroy others' units on it, gain TG = its R + I and 1 tech of that color.
+breakthrough|Valefar Assimilator Z|no synergy. Instead of gaining a P's tech, put a Z token on their faction sheet: your FS gains their FS's text.
+
+### The Nomad
+start|comm 4|Arcturus 4/4; 1 FS, 1 CV, 1 DD, 3 ftr, 4 inf; Sling Relay
+ability|The Company|You have 3 agents.
+ability|Future Sight|+1 TG when an outcome you voted for or predicted is resolved.
+tech|Temporal Command Suite|Y, Y: exh after any P's agent is exhausted: ready it; if it's another P's you may trade with them.
+tech|Memoria II|unit, GBY: FS 8/5(x2)/2/6, AFB 5(x3), Sustain, same text as Memoria.
+note|The Cavalry|Start of a space combat vs a non-Nomad: 1 of your non-ftr ships has Sustain and the combat and AFB values of Nomad's FS. Return after.
+flagship|Memoria|7(x2)/1/3, AFB 8(x3). May count as adj to systems with your mechs.
+mech|Quantum Manipulator|In space during combat: its Sustain can cancel a hit on your ships.
+agent|Artuno the Betrayer|When you gain TG from supply: put as many on this card; gain them when it readies.
+agent|Field Marshal Mercer|End of a P's turn: they may move up to 2 of their GF to their planets in the active sys.
+agent|The Thundarian|After combat dice are rolled: no hits are assigned, the round's rolling restarts.
+commander|Navarch Feng|Unlock 1 scored secret. Your FS costs nothing to produce.
+hero|Ahk-Syl Siven|ACTION: this round your FS and what it carries can move out of systems with your CT.
+breakthrough|Thunder's Paradox|synergy YG. Start of any P's turn: exhaust 1 of your agents to ready any other agent.
+
+### The Ral Nel Consortium
+start|comm 4|Mez Lo Orz Fei Zsha 2/1, Rep Lo Orz Qet 1/3; 1 DN, 1 CV, 1 DD, 2 ftr, 4 inf, 2 PDS; 1 red or green tech without prerequisites
+ability|Survival Instinct|After a P activates a sys with your ships: may move up to 2 of your ships in from adj systems without your CT.
+ability|Miniaturization|Any ship can carry your structures, ignoring capacity; no unit abilities while in space. End of your tactical action: may put them on your planets in their sys.
+unit|Linkship I|1/9/3/- DD, AFB 9(x2); may fire the Space Cannon of 1 of your structures in its space area, each structure once.
+tech|Linkship II|unit, RR: 1/8/4/-, AFB 6(x3); each Linkship may use the same structure.
+tech|Nanomachines|R, R: ACTION exh, one of: place 1 PDS on your planet; repair all your units; discard 1 AC to draw 1.
+note|Nano-Link Permit|After you activate a sys: may move your structures from adj systems without your CT to your planets there. Return.
+flagship|Last Dispatch|8(x2)/2/4. When it retreats: may destroy 1 ship in the active sys without Sustain.
+mech|Alarum|End of a combat round on its planet: may move up to 2 of your GF there from planets in adj systems.
+agent|Kan Kip Rel|ACTION: draw 2 AC, give 1 to another P.
+commander|Watchful Ojz|Unlock: be last to pass. On declaring a retreat: at once retreat up to 2 ships to an adj sys without others' ships; place your CT from reinf there.
+hero|Director Nel|After the last P passes: un-pass; +2 CT and 1 AC.
+breakthrough|Data Skimmer|synergy YG. While you haven't passed, others' discarded ACs go on this card; when you pass take 1, discard the rest.
+
+### Sardakk N'orr
+start|comm 3|Tren'Lak 1/0, Quinarra 3/1; 2 CV, 1 CR, 5 inf, 1 PDS; no tech
+ability|Unrelenting|+1 to all your combat rolls.
+unit|Exotrireme I|4/5/1/1 DN, Sustain, Bombardment 4(x2).
+tech|Exotrireme II|unit, BBY: 4/5/2/1, Bombardment 4(x2), immune to Direct Hit; after a space combat round may destroy it to destroy up to 2 ships there.
+tech|Valkyrie Particle Weave|R, RR: in ground combat rounds where opp produced ≥1 hit you produce 1 extra.
+note|Tekklar Legion|Start of an invasion combat: +1 to your combat rolls; if opp is N'orr, theirs get -1. Return.
+flagship|C'Morran N'orr|6(x2)/1/3. +1 to your other ships' combat rolls here.
+mech|Valkyrie Exoskeleton|After it sustains in ground combat: 1 hit on opp's GF.
+agent|T'ro|End of a P's tactical action: they may place 2 inf on their planet in the active sys.
+commander|G'hom Sek'kus|Unlock 5 non-home planets. When committing GF: may commit 1 GF from each planet in the active sys and in adj systems without your CT.
+hero|Sh'val, Harbinger|After moving ships in: skip straight to committing GF; then your ships there return to reinf.
+breakthrough|N'orr Supremacy|synergy BR. After winning a combat: +1 CT or research a unit upgrade.
+
+### The Titans of Ul
+start|comm 2|Elysium 4/1; 1 DN, 2 CR, 2 ftr, 3 inf; Antimass Deflectors, Scanlink Drone Network
+ability|Terragenesis|After exploring a planet without a sleeper: may place/move a sleeper token there.
+ability|Awaken|After you activate a sys with your sleepers: may replace each with a PDS.
+ability|Coalescence|Units you place among others' via your FS or Awaken must fight.
+unit|Saturn Engine I|2/7/2/1 CR.
+tech|Saturn Engine II|unit, GYR: 2/6/3/2 with Sustain.
+unit|Hel-Titan I|PDS that is also a GF: combat 7, Sustain, Planetary Shield, Space Cannon 6, Production 1; can't be transported.
+tech|Hel-Titan II|unit, RY: combat 6, Space Cannon 5 also reaching adj systems, rest the same.
+note|Terraform|ACTION: attach to your non-home planet except MR: +1R +1I and all 3 traits.
+flagship|Ouranos|7(x2)/1/3. Deploy: after you activate a sys with your PDS, replace 1 with this.
+mech|Hecatoncheires|Deploy: instead of placing a PDS on a planet, place 1 mech + 1 inf.
+agent|Tellurian|Cancel 1 hit on a unit.
+commander|Tungstantus|Unlock 5 structures on board. +1 TG when your units use Production.
+hero|Ul the Progenitor|ACTION: ready Elysium and attach this: +3R +3I and Space Cannon 5(x3).
+breakthrough|Slumberstate Computing|synergy YG. If Coalescence causes ground combat and you commit nothing else, may coexist. Status phase: you and each P you coexist with draw 1 AC. Others may let you put sleepers on their planets.
+
+### The Universities of Jol-Nar
+start|comm 4|Jol 1/2, Nar 2/3; 1 DN, 2 CV, 1 ftr, 2 inf, 2 PDS; Neural Motivator, Antimass Deflectors, Sarween Tools, Plasma Scoring
+ability|Fragile|-1 to all your combat rolls.
+ability|Brilliant|When you pay a CT for Technology's secondary, may use its primary instead.
+ability|Analytical|Ignore 1 prerequisite on non-upgrade techs.
+tech|E-Res Siphons|Y, YY: +4 TG after another P activates a sys with your ships.
+tech|Spacial Conduit Cylinder|B, BB: exh after activating a sys with your units: it is adj to all systems with your units.
+note|Research Agreement|After Jol-Nar researches a non-faction tech: gain it. Return.
+flagship|J.N.S. Hylarim|6(x2)/1/3. Each natural 9-10 gives 2 extra hits.
+mech|Shield Paling|Your inf on its planet ignore Fragile.
+agent|Doctor Sucaban|When a P spends resources to research: they may remove their inf from the board, -1R each.
+commander|Ta-Zern|Unlock 8 techs. May reroll your unit ability dice.
+hero|Rin, the Master's Legacy|ACTION: swap any of your non-upgrade techs for others of the same color.
+breakthrough|Specialized Compounds|synergy YG. Researching with the Technology SC: exhaust a specialty planet instead of paying; the tech must be that color.
+
+### The Vuil'Raith Cabal
+start|comm 2|Acheron 4/0; 1 DN, 1 CV, 1 CR, 3 ftr, 3 inf; Self Assembly Routines
+ability|Devour|Capture opp's non-structure units destroyed in combat.
+ability|Amalgamation|Return a captured unit to produce one of that type free.
+ability|Riftmeld|When researching a unit upgrade: return a captured unit of that type to ignore all prerequisites.
+unit|Dimensional Tear I|SD, Production 5; its sys is a gravity rift you don't roll for; 6 ftrs ignore capacity.
+tech|Dimensional Tear II|unit, YY: Production 7; 12 ftrs ignore capacity.
+tech|Vortex|R, R: ACTION exh: another P's non-structure unit in a sys adj to your SD: capture 1 of that type from their reinf.
+note|Crucible|After you activate a sys: no gravity rift rolls this movement, and rifts give 1 more move. Return.
+flagship|The Terror Between|5(x2)/1/3, Bombardment 5. Capture all other non-structure units destroyed here, even yours.
+mech|Reanimator|Your inf destroyed on its planet are captured.
+agent|The Stillness of Stars|After another P replenishes: convert their comm to TG and capture 1 unit from their reinf costing ≤ their comm value.
+commander|That Which Molds Flesh|Unlock: units in 3 gravity rifts. Up to 2 ftrs/inf produced don't count against Production.
+hero|It Feeds on Carrion|ACTION: each other P rolls for each non-ftr ship in or adj to a dimensional tear sys: 1-3 it is captured, as are ftrs/GF lost with it.
+breakthrough|Al'Raith Ix Ianovar|synergy RG. Brings the Fracture into play without a roll. Move up to 2 ingress tokens to gravity rift systems. +1 move to ships starting in the Fracture.
+
+### The Winnu
+start|comm 3|Winnu 3/4; 1 CV, 1 CR, 2 ftr, 2 inf, 1 PDS; any 1 tech without prerequisites
+ability|Blood Ties|You remove the custodians token without paying influence.
+ability|Reclamation|After a tactical action where you gained MR: may place 1 PDS and 1 SD there.
+tech|Lazax Gate Folding|B, BB: on your tactical actions, if you don't control MR its sys has alpha and beta wormholes. ACTION exh: if you control MR place 1 inf there.
+tech|Hegemonic Trade Policy|Y, YY: exh on Production: swap R and I of 1 of your planets for it.
+note|Acquiescence|When Winnu does a strategic action: its secondary costs you no CT. Return.
+flagship|Salai Sai Corian|7/1/3. Rolls 1 die per opp's non-ftr ship here.
+mech|Reclaimer|After a tactical action where you gained its planet: may place 1 PDS or SD there.
+agent|Berekar Berekon|When a P uses Production: -2 total cost.
+commander|Rickar Rickani|Unlock: control MR or enter combat in its sys. +2 combat in the MR sys, your home and legendary planet systems.
+hero|Mathis Mathinus|ACTION: use any SC's primary; chosen other Ps may use its secondary.
+breakthrough|Imperator|synergy BR. +1 combat per Support for the Throne in opp's play area. After activating a legendary planet sys: +1 move to 1 ship.
+
+### The Xxcha Kingdom
+start|comm 4|Archon Ren 2/3, Archon Tau 1/1; 1 CV, 2 CR, 3 ftr, 4 inf, 1 PDS; Graviton Laser System
+ability|Peace Accords|After using Diplomacy (primary or secondary): may gain a planet without units, except MR, in a sys adj to your planet.
+ability|Quash|When an agenda is revealed: spend 1 strategy CT to replace it with the next.
+tech|Instinct Training|G, G: exh and spend 1 strategy CT to cancel another P's AC.
+tech|Nullification Field|Y, YY: exh and spend 1 strategy CT after another P activates a sys with your ships: end their turn.
+note|Political Favor|When agenda revealed: remove 1 Xxcha strategy CT, replace the agenda with the next. Return.
+flagship|Loncara Ssodu|7(x2)/1/3, Space Cannon 5(x3) also reaching adj systems.
+mech|Indomitus|Space Cannon 8 also reaching adj systems.
+agent|Ggrocuto Rinn|ACTION: ready any planet; if it's adj to your planet's sys, may remove 1 inf from it.
+commander|Elder Qanoj|Unlock: planets with 12 total influence. +1 vote per planet you exhaust to vote; nothing can stop you voting.
+hero|Xxekir Grom|ACTION: place up to 4 PDS/mechs on your planets and ready those planets.
+breakthrough|Archon's Gift|synergy YG. Spend influence as resources and resources as influence.
+
+### The Yin Brotherhood
+start|comm 2|Darien 4/4; 2 CV, 1 DD, 4 ftr, 4 inf; Sarween Tools
+ability|Indoctrination|Start of ground combat: 2I to replace 1 opp inf with yours.
+ability|Devotion|After each space combat round: may destroy 1 of your CR/DD there for 1 hit that you assign.
+tech|Impulse Core|Y, YY: start of space combat may destroy 1 of your CR/DD for 1 hit on a non-ftr ship if able.
+tech|Yin Spinner|G, GG: after producing units place up to 2 inf on your planet or in space with your ships.
+note|Greyfire Mutagen|Start of ground combat vs ≥2 non-Yin GF: replace 1 opp inf with yours. Return.
+flagship|Van Hauge|9(x2)/1/3. When destroyed, destroy all ships in its sys.
+mech|Moyin's Ashes|Deploy: on Indoctrination pay 1I more to place this instead of inf.
+agent|Brother Milor|After a P's unit is destroyed in combat: they may place 2 ftrs (if a ship) or 2 inf (if a GF) there.
+commander|Brother Omar|Unlock: use a faction ability. Counts as 1 green prerequisite. Researching a tech another P owns: return 1 inf to ignore all prerequisites.
+hero|Dannel of the Tenth|ACTION: commit up to 3 inf from reinf to non-home planets and fight there; no Space Cannon against them.
+breakthrough|Yin Ascendant|synergy YG. On gain and each time you score a public objective: gain a random unused faction's alliance (commander) ability.
+
+### The Yssaril Tribes
+start|comm 3|Retillion 2/3, Shalloq 1/2; 2 CV, 1 CR, 2 ftr, 5 inf, 1 PDS; Neural Motivator
+ability|Stall Tactics|ACTION: discard 1 AC.
+ability|Scheming|When drawing AC draw 1 extra, then discard 1.
+ability|Crafty|No AC hand limit; can't be prevented.
+tech|Transparasteel Plating|G, G (?) one wiki page says GG: passed Ps can't play AC during your turns.
+tech|Mageon Implants|G, GGG: ACTION exh: look at a P's ACs and take 1.
+note|Spy Net|Start of your turn: look at Yssaril's ACs and take 1. Return.
+flagship|Y'sia Y'ssrila|5(x2)/2/3. Can move through others' ships.
+mech|Blackshade Infiltrator|Deploy: after Stall Tactics may place this on your planet.
+agent|Clever Clever Ssruu|Has the text of every other P's agent, even exhausted ones.
+commander|So Ata|Unlock 7 AC in hand. After another P activates a sys with your units: look at their ACs, PNs or secrets.
+hero|Kyver, Blade and Key|ACTION: each other P shows you 1 AC; for each take it or make them discard 3 random ones.
+breakthrough|Deepgloom Executable|synergy YG. You can let others use Stall Tactics or Scheming, and then trade with them outside the once-per-turn limit.
