@@ -54,7 +54,7 @@ The key is saved in your Windows user settings, not in the bots folder. **Never 
 
 ### 5. Start the bots
 
-Double-click `start_bots.bat`. It worked if the window says:
+Double-click `start_bots.bat`. It worked if the window after few moments says:
 
 ```
 The bots are running with: claude-haiku-5-5, and claude-haiku-5-5 for round plans.
