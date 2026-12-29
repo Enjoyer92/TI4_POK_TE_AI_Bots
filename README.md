@@ -194,6 +194,7 @@ You pay Anthropic for each decision a bot makes. All decisions use Haiku 5.5, th
 - **Check it yourself:** type `!cost` after your first round. The exact amount is on the [cost page](https://platform.claude.com/cost).
 - **Limits:** the bots ask Claude at most 300 times an hour for their moves. After that they play by simple fixed rules until the hour is over. With Haiku, that should stay under about $1.50 an hour, which is an estimate. You can lower the numbers that start with `MAX_` near the top of `bot.py`.
 - **To save money,** use fewer bots, or turn off the talks with `!talks`.
+- Terminal feed in the background also reflects expenditure between LLM calls.
 
 Without a key or credit, the bots still play, but only with simple fixed choices and without chat. If Claude doesn't answer, they try twice more before they do the same.
 
