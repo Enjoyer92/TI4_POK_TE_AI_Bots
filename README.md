@@ -190,7 +190,7 @@ You need only a few of them, and most have a button on the block or the panel. T
 
 You pay Anthropic for each decision a bot makes. All decisions use Haiku 5.5, the cheapest model, by default.
 
-- **A whole round with Haiku hasn't been measured yet.** In one real game, a round cost about $1.23 when the larger model Sonnet made the round plans. Haiku's prices are about a twentieth of Sonnet's, so expect clearly less.
+- **A round costs about $0.20 with Haiku**, measured in a real game. With the larger model Sonnet for the round plans, it was about $1.23. More bots and more talks cost more.
 - **Check it yourself:** type `!cost` after your first round. The exact amount is on the [cost page](https://platform.claude.com/cost).
 - **Limits:** the bots ask Claude at most 300 times an hour for their moves. After that they play by simple fixed rules until the hour is over. With Haiku, that should stay under about $1.50 an hour, which is an estimate. You can lower the numbers that start with `MAX_` near the top of `bot.py`.
 - **To save money,** use fewer bots, or turn off the talks with `!talks`.
